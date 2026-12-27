@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geh Ples | Homes, land and property in Freetown</title>
+<meta name="description" content="Geh Ples helps you find homes to rent, houses and land to buy, commercial space and furniture across Freetown and the Western Area, Sierra Leone.">
+<meta name="theme-color" content="#000000"><link rel="apple-touch-icon" href="assets/favicon.png"><meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Geh Ples | Homes, land and property in Freetown">
+<meta property="og:description" content="Find homes to rent, houses and land to buy, commercial space and furniture in Freetown, Sierra Leone.">
+<meta property="og:image" content="https://geh-campos-lodge.vercel.app/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Geh Ples","description":"Property platform for Freetown and the Western Area, Sierra Leone","email":"musksmith065@gmail.com","areaServed":"Freetown, Sierra Leone","founder":{"@type":"Person","name":"Alfred Vandi"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"musksmith065@gmail.com","telephone":"+23272453619","availableLanguage":"English"}}</script>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Geh Ples: single-file stylesheet. Black canvas, white type, editorial layout ===== */
+:root{
+  --bg:#000000; --ink:#FFFFFF; --muted:#A8A8A8; --line:rgba(255,255,255,.18); --line2:rgba(255,255,255,.34);
+  --surface:#0C0C0C; --surface2:#151515; --accent:#FC3192; --paper:#F3F0EA; --paper-ink:#0A0A0A; --danger:#FF8A8A; --ok:#7BE3A0;
+  --display:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --wrap:1320px; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}.hidden{display:none!important}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:10px 16px;z-index:900}.skip:focus{left:8px;top:8px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;line-height:.95;letter-spacing:.015em;text-transform:uppercase}
+h1{font-size:clamp(3.6rem,13.5vw,12rem);line-height:.86}
+h2{font-size:clamp(2.6rem,7vw,5.6rem)}
+h3{font-size:1.8rem;line-height:1}
+.label{font:600 .72rem/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem;color:#D6D6D6;max-width:620px}
+.muted{color:var(--muted)} .hint{color:var(--muted);font-size:.82rem;margin-top:6px}
+.section{padding:clamp(64px,10vw,130px) 0;border-top:1px solid var(--line)}
+.section.paper{background:var(--paper);color:var(--paper-ink);border-top:0}
+.section.paper .label,.section.paper .muted{color:#55524C}.section.paper .lead{color:#2a2a2a}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px)}
+.section-head h2{max-width:900px}
+.link{display:inline-flex;gap:10px;align-items:center;font:600 .78rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:6px}
+.link::after{content:"→";font-size:1rem;letter-spacing:0;transition:transform .25s}.link:hover::after{transform:translateX(5px)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:200;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px;flex:none}
+.wm{font-family:var(--display);font-size:1.9rem;letter-spacing:.07em;line-height:1;padding-top:3px;white-space:nowrap}
+.menu{display:none;gap:28px;list-style:none;align-items:center}
+.menu a{font:600 .72rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#E6E6E6;padding:10px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.menu a:hover,.menu a.active{color:#fff;border-color:#fff}
+.nav-right{display:flex;align-items:center;gap:14px}
+.acct{font:600 .72rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#E6E6E6;display:none}
+.acct:hover{color:#fff}
+.menu-btn{width:46px;height:46px;border:1px solid var(--line2);border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}
+.menu-btn i,.menu-btn i::before,.menu-btn i::after{display:block;width:18px;height:2px;background:#fff;content:"";position:relative;transition:.2s}
+.menu-btn i::before{position:absolute;top:-6px}.menu-btn i::after{position:absolute;top:6px}
+.menu-btn[aria-expanded="true"] i{background:transparent}.menu-btn[aria-expanded="true"] i::before{top:0;transform:rotate(45deg)}.menu-btn[aria-expanded="true"] i::after{top:0;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:76px 0 0 0;background:#000;z-index:190;padding:28px 20px 40px;display:none;flex-direction:column;gap:4px;overflow-y:auto}
+.drawer.open{display:flex}
+.drawer a{font-family:var(--display);font-size:clamp(2.6rem,11vw,4rem);text-transform:uppercase;line-height:1.05;padding:8px 0;border-bottom:1px solid var(--line)}
+.drawer a.active{color:var(--accent)}
+.drawer .drawer-foot{margin-top:28px;color:var(--muted);font-size:.9rem}
+body.noscroll{overflow:hidden}
+
+/* Buttons (pill) */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#000;border:1.5px solid #fff;border-radius:999px;padding:15px 30px 11px;font-family:var(--display);font-size:1.25rem;letter-spacing:.06em;line-height:1;text-transform:uppercase;cursor:pointer;transition:.2s}
+.pill:hover{background:transparent;color:#fff}
+.pill.ghost{background:transparent;color:#fff;border-color:var(--line2)}.pill.ghost:hover{background:#fff;color:#000;border-color:#fff}
+.pill.dark{background:#000;color:#fff;border-color:#000}.pill.dark:hover{background:transparent;color:#000}
+.pill.accent{background:var(--accent);border-color:var(--accent);color:#000}.pill.accent:hover{background:transparent;color:var(--accent)}
+.pill.sm{padding:11px 20px 8px;font-size:1.05rem}
+.pill.block{width:100%}.pill[disabled]{opacity:.45;cursor:not-allowed}
+.badge{display:inline-block;background:var(--accent);color:#000;font-family:var(--display);font-size:1.05rem;letter-spacing:.05em;line-height:1;padding:7px 14px 4px;border-radius:999px;text-transform:uppercase}
+.badge.line{background:#000;color:#fff;border:1px solid var(--line2)}
+
+/* Hero */
+.hero{padding:clamp(48px,8vw,110px) 0 clamp(48px,7vw,90px);position:relative}
+.hero .label{margin-bottom:22px;display:block}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-row{display:grid;gap:36px;margin-top:clamp(28px,4vw,56px);align-items:end}
+.hero-search{border:1px solid var(--line2);border-radius:28px;padding:14px;background:rgba(255,255,255,.03);display:grid;gap:10px}
+.hero-search .field{margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);border-radius:999px;padding:5px}
+.seg button{border:0;background:none;cursor:pointer;border-radius:999px;padding:12px 6px 8px;font-family:var(--display);font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase;color:#CFCFCF}
+.seg button.on{background:#fff;color:#000}
+
+/* Forms */
+.field{margin-bottom:16px}
+label{display:block;font:600 .7rem/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#CFCFCF;margin-bottom:8px}
+input,select,textarea{-webkit-appearance:none;appearance:none;width:100%;padding:14px 16px;border:1px solid var(--line2);border-radius:14px;font:inherit;font-size:1rem;background:var(--surface);color:#fff}
+input::placeholder,textarea::placeholder{color:#7d7d7d}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+select{background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 22px) 55%,calc(100% - 16px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+select option{background:#0c0c0c;color:#fff}
+textarea{min-height:130px;resize:vertical}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger)}
+.field.valid input,.field.valid select,.field.valid textarea{border-color:rgba(255,255,255,.7)}
+.error-msg{color:var(--danger);font-size:.82rem;margin-top:6px;min-height:1em}
+.form-success{display:none;border:1px solid var(--ok);color:var(--ok);padding:16px 18px;border-radius:14px;margin-bottom:18px}
+.form-success.show{display:block}.form-success.warn{border-color:#F2C14E;color:#F2C14E}
+.form-note{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;font-size:.92rem;color:#D6D6D6;margin-bottom:16px}
+.row2{display:grid;gap:0 16px}
+.checkbox{display:flex;align-items:flex-start;gap:12px;font:400 .95rem/1.5 var(--body);letter-spacing:0;text-transform:none;color:#E6E6E6;cursor:pointer}
+.checkbox input{width:20px;height:20px;margin-top:2px;flex:none;border-radius:5px;padding:0;accent-color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:9px 16px;margin:0;font:500 .85rem/1 var(--body);letter-spacing:0;text-transform:none;cursor:pointer}
+.chips input{width:auto;accent-color:#fff}
+input[type=file]{padding:12px}
+
+/* Category rows */
+.rows{border-top:1px solid var(--line)}
+.row-link{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,34px) 0;border-bottom:1px solid var(--line);transition:padding .3s,background .3s}
+.row-link:hover{padding-left:18px;padding-right:18px;background:#fff;color:#000}
+.row-link h3{font-size:clamp(2.6rem,8vw,6rem)}
+.row-link span{font:600 .72rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right}
+.row-link:hover span{color:#000}
+
+/* Steps / grids */
+.grid{display:grid;gap:clamp(24px,3vw,40px)}
+.steps{display:grid;gap:36px;counter-reset:s}
+.step{border-top:1px solid currentColor;padding-top:20px}
+.step b{display:block;font-family:var(--display);font-weight:400;font-size:3.6rem;line-height:1;margin-bottom:14px}
+.step h3{margin-bottom:10px}
+.step p{opacity:.8}
+.cols2{display:grid;gap:clamp(28px,5vw,80px);align-items:start}
+.panel{border:1px solid var(--line2);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.feature{border-top:1px solid var(--line);padding-top:22px}
+.feature h3{margin-bottom:10px}.feature p{color:var(--muted)}
+.checklist{list-style:none}.checklist li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line)}
+.checklist li::before{content:"✓";position:absolute;left:0;top:12px;color:var(--accent);font-weight:700}
+.redflags{list-style:none}.redflags li{padding:14px 0 14px 40px;position:relative;border-bottom:1px solid var(--line)}
+.redflags li::before{content:"!";position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#000;font-weight:800;text-align:center;line-height:24px;font-size:.85rem}
+
+/* Listings */
+.imgslot{position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#171717,#080808);color:#3a3a3a}
+.imgslot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.imgslot svg.ph{width:54px;height:54px}
+.lgrid{display:grid;gap:clamp(28px,3vw,44px) 28px}
+.lcard .lthumb{aspect-ratio:4/5;display:grid;place-items:center}
+.lcard .tags{position:absolute;top:14px;left:14px;z-index:2;display:flex;gap:6px;flex-wrap:wrap}
+.save-btn{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center}
+.save-btn svg{width:20px;height:20px;fill:none;stroke:#000;stroke-width:2}
+.save-btn.saved{background:var(--accent)}.save-btn.saved svg{fill:#000}
+.lbody{padding-top:16px}
+.lmeta{font:600 .7rem/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.lbody h3{margin:8px 0 10px;font-size:2rem}
+.lprice{font-family:var(--display);font-size:1.7rem;letter-spacing:.04em}
+.lprice small{font:500 .8rem var(--body);color:var(--muted);letter-spacing:0}
+.facts{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-top:8px}
+.empty{border:1px dashed var(--line2);border-radius:22px;padding:clamp(32px,6vw,72px);text-align:center}
+.empty h3{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:12px}
+.empty p{color:var(--muted);max-width:560px;margin:0 auto 24px}
+.filters{border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:28px}
+.filters .fg{display:grid;gap:0 16px}
+.results-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+
+/* Banner */
+.banner{padding:clamp(48px,8vw,110px) 0 clamp(32px,5vw,64px)}
+.crumbs{font:600 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.crumbs a:hover{color:#fff}
+.backbar{padding:14px 0;border-bottom:1px solid var(--line)}
+.back-btn{background:none;border:0;cursor:pointer;font:600 .72rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#E6E6E6;display:inline-flex;gap:10px;align-items:center;padding:10px 0;min-height:44px}
+.back-btn:hover{color:#fff}
+
+/* Detail modal */
+.modal{position:fixed;inset:0;background:#000;z-index:300;overflow-y:auto}
+.modal-in{width:min(1240px,100% - 32px);margin:0 auto;padding:22px 0 70px}
+.modal-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.modal-close{border:1px solid var(--line2);background:none;border-radius:999px;padding:12px 22px 9px;font-family:var(--display);font-size:1.15rem;letter-spacing:.06em;cursor:pointer;text-transform:uppercase}
+.modal-close:hover{background:#fff;color:#000}
+.details{display:grid;gap:36px}
+.gallery-main{aspect-ratio:4/3;cursor:zoom-in}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.thumbs button{aspect-ratio:4/3;border:2px solid transparent;padding:0;cursor:pointer;position:relative;overflow:hidden;background:none}
+.thumbs button.active{border-color:#fff}
+.amen{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin-top:12px}.amen li::before{content:"— ";color:var(--accent)}
+.d-price{font-family:var(--display);font-size:clamp(2.6rem,6vw,4rem);line-height:1}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.96);display:none;align-items:center;justify-content:center;z-index:400;padding:16px}
+.lightbox.open{display:flex}
+.lb-inner{width:min(900px,100%);position:relative}
+.lb-img{aspect-ratio:4/3}
+.lb-close,.lb-nav{position:absolute;z-index:3;background:#fff;color:#000;border:0;border-radius:50%;width:46px;height:46px;font-size:1.3rem;cursor:pointer}
+.lb-close{top:-58px;right:0}.lb-nav.prev{left:10px;top:44%}.lb-nav.next{right:10px;top:44%}
+.lb-cap{text-align:center;margin-top:12px;color:#ddd}
+
+/* Accordion */
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;text-align:left;background:none;border:0;padding:22px 0;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.2rem);text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+.acc-btn::after{content:"+";font-size:2rem;line-height:1;color:var(--accent)}.acc-btn[aria-expanded="true"]::after{content:"–"}
+.acc-panel{display:none;padding:0 0 24px;color:#CFCFCF;max-width:760px}.acc-panel.open{display:block}
+
+/* Contact / account */
+.contact-list{list-style:none;display:grid;gap:22px;margin-top:22px}
+.contact-list strong{display:block;font:600 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.contact-list a{word-break:break-all}
+.wa-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.open-now{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:999px;padding:9px 18px;font:600 .72rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.open-now::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.open-now.closed::before{background:#F2C14E}
+.auth-wrap{max-width:600px;margin:0 auto}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);border-radius:999px;padding:5px;margin-bottom:22px}
+.tabs button{border:0;background:none;padding:12px 6px 9px;border-radius:999px;font-family:var(--display);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;color:#CFCFCF;cursor:pointer}
+.tabs button.active{background:#fff;color:#000}
+.strength{height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}.strength i{display:block;height:100%;width:0;background:var(--danger);transition:.25s}
+.pw-wrap{position:relative}.pw-toggle{position:absolute;right:10px;top:9px;background:none;border:0;color:#fff;font:600 .7rem var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:8px}
+.portal-grid{display:grid;gap:24px}
+.msg-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.photo-prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.photo-prev img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.tag{display:inline-block;border:1px solid var(--line2);border-radius:999px;font:600 .68rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;margin:0 6px 6px 0}
+
+/* Portrait */
+.portrait{width:100%;max-width:520px;margin:0 auto;display:block}
+.portrait-wrap{background:#000}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);padding:clamp(56px,8vw,100px) 0 24px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.foot-big{font-family:var(--display);font-size:clamp(4.4rem,19vw,17rem);line-height:.82;letter-spacing:.02em;text-transform:uppercase;margin-bottom:clamp(36px,6vw,70px)}
+.foot-grid{display:grid;gap:32px}
+.site-footer h4{font:600 .7rem/1 var(--body);letter-spacing:.22em;color:var(--muted);margin-bottom:16px}
+.site-footer a,.site-footer p{display:block;padding:5px 0;color:#E6E6E6}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:var(--muted);font-size:.84rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot-bottom a{display:inline;color:#fff;padding:0;text-decoration:underline}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,40px);background:#fff;color:#000;padding:14px 24px 12px;border-radius:999px;opacity:0;transition:.3s;z-index:500;pointer-events:none;font-family:var(--display);font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:639px){
+  .filters .fg{grid-template-columns:1fr 1fr;gap:0 12px}.filters .fg>.field:first-child,.filters .fg>.field:last-child{grid-column:1/-1}
+  .filters{padding:16px}
+}
+@media(max-width:430px){.nav-right .pill{display:none}.wm{font-size:1.7rem}}
+.thumbs svg.ph{width:22px;height:22px}
+@media(min-width:640px){
+  .row2{grid-template-columns:1fr 1fr}.lgrid{grid-template-columns:repeat(2,1fr)}.filters .fg{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(3,1fr)}.grid.g2{grid-template-columns:repeat(2,1fr)}.grid.g3{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:980px){
+  .menu{display:flex}.menu-btn,.drawer{display:none!important}.acct{display:block}
+  .hero-row{grid-template-columns:1.2fr .8fr}
+  .lgrid{grid-template-columns:repeat(3,1fr)}.filters .fg{grid-template-columns:repeat(4,1fr)}
+  .cols2{grid-template-columns:1fr 1fr}.cols2.wide-l{grid-template-columns:1.3fr .7fr}
+  .details{grid-template-columns:1.25fr .75fr}.portal-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1.2fr}.grid.g3{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.site-header,.site-footer,.toast{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<noscript><div style="background:#fff;color:#000;padding:14px;text-align:center">Geh Ples needs JavaScript to show listings. Please enable it.</div></noscript>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#/" aria-label="Geh Ples home"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="226 50" transform="rotate(8 50 50)"/><path d="M27 57L50 36l23 21" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="68" r="5.5" fill="#FC3192"/></svg><span class="wm">Geh Ples</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#/browse?purpose=rent" data-nav="rent">Rent</a></li>
+      <li><a href="#/browse?purpose=sale" data-nav="buy">Buy</a></li>
+      <li><a href="#/browse" data-nav="browse">All listings</a></li>
+      <li><a href="#/partners" data-nav="partners">Partners</a></li>
+      <li><a href="#/studio" data-nav="studio">Studio</a></li>
+      <li><a href="#/about" data-nav="about">About</a></li>
+      <li><a href="#/contact" data-nav="contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="acct" id="saved-link" href="#/browse?saved=1">Saved (<span data-saved-count>0</span>)</a>
+      <a class="acct" id="account-link" href="#/account" data-nav="account">Login</a>
+      <a class="pill sm" href="#/contact">Enquire</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i></button>
+    </div>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile menu">
+  <a href="#/">Home</a><a href="#/browse?purpose=rent">Rent</a><a href="#/browse?purpose=sale">Buy</a><a href="#/browse">All listings</a><a href="#/browse?saved=1">Saved (<span data-saved-count>0</span>)</a><a href="#/partners">Partners</a><a href="#/studio">Studio</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/account" id="account-link-m">Login</a>
+  <p class="drawer-foot">Freetown, Sierra Leone<br>musksmith065@gmail.com</p>
+</nav>
+
+<div class="backbar" id="backbar" hidden><div class="wrap"><button type="button" class="back-btn" id="back-btn" aria-label="Go back to the previous page">&larr; Back</button></div></div>
+
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section class="view" data-view="home" hidden>
+  <div class="hero"><div class="wrap">
+    <span class="label">Freetown · Western Area · Sierra Leone</span>
+    <h1>Fen yu <em>ples.</em></h1>
+    <div class="hero-row">
+      <div>
+        <p class="lead">Find your place. Homes to rent, houses and land to buy, commercial space and furniture, all listed by owners and companies we know, in one place.</p>
+        <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="pill" href="#/browse">Browse listings</a><a class="pill ghost" href="#/partners">List with us</a></p>
+      </div>
+      <form class="hero-search" id="hero-search" aria-label="Quick search">
+        <div class="seg" role="group" aria-label="Rent or buy"><button type="button" class="on" data-purpose="rent">Rent</button><button type="button" data-purpose="sale">Buy</button></div>
+        <div class="field"><label for="h-type">I am looking for</label><select id="h-type" data-fill="type"><option value="">Any type</option></select></div>
+        <div class="field"><label for="h-area">Where</label><select id="h-area" data-fill="area"><option value="">Anywhere</option></select></div>
+        <button class="pill block" type="submit">Search</button>
+      </form>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="section-head"><div><span class="label">Explore</span><h2 style="margin-top:14px">What are you<br>looking for?</h2></div><a class="link" href="#/browse">All listings</a></div>
+    <div class="rows" id="cat-rows"></div>
+  </div></div>
+
+  <div class="section" id="featured-section"><div class="wrap">
+    <div class="section-head"><div><span class="label">Featured</span><h2 style="margin-top:14px">Latest listings</h2></div><a class="link" href="#/browse">See everything</a></div>
+    <div class="lgrid" id="featured-listings"></div>
+  </div></div>
+
+  <div class="section paper"><div class="wrap">
+    <div class="section-head"><div><span class="label">Simple process</span><h2 style="margin-top:14px">Three steps to<br>your next place</h2></div></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Search</h3><p>Filter by rent or buy, type, area and price. Save the ones you like.</p></div>
+      <div class="step"><b>02</b><h3>Enquire</h3><p>Send an enquiry or message us on WhatsApp straight from the listing.</p></div>
+      <div class="step"><b>03</b><h3>View and confirm</h3><p>See the place in person, check everything, and only then pay. Always get a receipt.</p></div>
+    </div>
+  </div></div>
+
+  <div class="section"><div class="wrap">
+    <div class="cols2">
+      <div class="panel"><span class="label">For companies, agents and owners</span><h3 style="font-size:clamp(2.4rem,5vw,3.6rem);margin:16px 0 12px">Sell or rent property?</h3><p class="muted" style="margin-bottom:24px">Reach buyers and renters who are already searching online. Tell us what you list and we will show you how it works.</p><a class="pill" href="#/partners">Become a partner</a></div>
+      <div class="panel"><span class="label">Geh Ples Studio</span><h3 style="font-size:clamp(2.4rem,5vw,3.6rem);margin:16px 0 12px">Need a website?</h3><p class="muted" style="margin-bottom:24px">Selling only on Facebook, TikTok or Instagram? We design and build professional websites for property, land and furniture businesses.</p><a class="pill ghost" href="#/studio">See the studio</a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- BROWSE -->
+<section class="view" data-view="browse" hidden>
+  <div class="banner"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Listings</div><h1 style="font-size:clamp(3.4rem,11vw,9rem)" id="browse-title">All listings</h1><p class="lead" style="margin-top:18px">Rent or buy homes, land, commercial space and furniture across Freetown and the Western Area.</p></div></div>
+  <div class="wrap" style="padding-bottom:clamp(64px,9vw,120px)">
+    <form class="filters" id="filters" aria-label="Filter listings">
+      <div class="fg">
+        <div class="field"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Area, type, keyword"></div>
+        <div class="field"><label for="f-purpose">Rent or buy</label><select id="f-purpose"><option value="">Rent and buy</option><option value="rent">For rent</option><option value="sale">For sale</option></select></div>
+        <div class="field"><label for="f-type">Type</label><select id="f-type" data-fill="type"><option value="">All types</option></select></div>
+        <div class="field"><label for="f-area">Area</label><select id="f-area" data-fill="area"><option value="">All areas</option></select></div>
+        <div class="field"><label for="f-cur">Currency</label><select id="f-cur"><option value="">Any</option><option value="SLE">Leones (Le)</option><option value="USD">US dollars (US$)</option></select></div>
+        <div class="field"><label for="f-max">Max price</label><input id="f-max" type="number" inputmode="numeric" min="0" placeholder="No limit"></div>
+        <div class="field"><label for="f-sort">Sort by</label><select id="f-sort"><option value="">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+        <div class="field" style="display:flex;flex-direction:column;justify-content:flex-end;gap:10px"><label class="checkbox"><input type="checkbox" id="f-ver"> Verified only</label><label class="checkbox"><input type="checkbox" id="f-saved"> Saved only</label></div>
+      </div>
+      <p class="hint" id="sort-hint" style="margin:0 0 12px"></p>
+      <button type="button" id="f-reset" class="pill ghost sm">Reset filters</button>
+    </form>
+    <div class="results-bar"><strong class="label" id="result-count" aria-live="polite" style="color:#fff"></strong></div>
+    <div class="lgrid" id="listing-grid"></div>
+    <div class="empty hidden" id="empty"></div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="view" data-view="partners" hidden>
+  <div class="banner"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Partners</div><h1 style="font-size:clamp(3.4rem,11vw,9rem)">List with Geh Ples</h1><p class="lead" style="margin-top:18px">For real estate companies, agents, landlords, land sellers and furniture businesses in Freetown who want more people to see what they offer.</p><p style="margin-top:28px"><a class="pill" href="#/contact?subject=partner">Become a partner</a></p></div></div>
+  <div class="section"><div class="wrap">
+    <div class="section-head"><div><span class="label">Why partner with us</span><h2 style="margin-top:14px">Your listings,<br>online and searchable</h2></div></div>
+    <div class="grid g3">
+      <div class="feature"><h3>Searchable by everyone</h3><p>People filter by rent or buy, type, area and price, so the right buyers and renters find you.</p></div>
+      <div class="feature"><h3>Direct enquiries</h3><p>Every listing has an enquiry form and a WhatsApp button, so leads reach you quickly.</p></div>
+      <div class="feature"><h3>Trust badge</h3><p>Listings we have checked with the owner or company carry a Verified badge.</p></div>
+      <div class="feature"><h3>Beyond social media</h3><p>Posts on Facebook, TikTok and Instagram disappear in the feed. A listing page stays findable.</p></div>
+      <div class="feature"><h3>Houses, land and more</h3><p>Rent, sale, land, commercial property and furniture, all in the same place.</p></div>
+      <div class="feature"><h3>Your own website</h3><p>If you have no website at all, Geh Ples Studio can build one for your business.</p></div>
+    </div>
+  </div></div>
+  <div class="section paper"><div class="wrap">
+    <div class="section-head"><div><span class="label">How it works</span><h2 style="margin-top:14px">Getting listed</h2></div></div>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Tell us</h3><p>Send your company or business name, what you list and where, through the Contact page.</p></div>
+      <div class="step"><b>02</b><h3>We check</h3><p>We confirm your details and the listing information with you before anything is published.</p></div>
+      <div class="step"><b>03</b><h3>You go live</h3><p>Your listings appear on Geh Ples with photos, price and a direct way to reach you.</p></div>
+    </div>
+    <p style="margin-top:44px"><a class="pill dark" href="#/contact?subject=partner">Start the conversation</a></p>
+  </div></div>
+</section>
+
+<!-- STUDIO -->
+<section class="view" data-view="studio" hidden>
+  <div class="banner"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Studio</div><h1 style="font-size:clamp(3.4rem,11vw,9rem)">Geh Ples Studio</h1><p class="lead" style="margin-top:18px">Professional websites for property companies, land sellers, furniture shops and other Freetown businesses that today depend only on Facebook, TikTok and Instagram.</p><p style="margin-top:28px"><a class="pill" href="#/contact?subject=website">Request a quote</a></p></div></div>
+  <div class="section"><div class="wrap">
+    <div class="section-head"><div><span class="label">What we build</span><h2 style="margin-top:14px">A real home online<br>for your business</h2></div></div>
+    <div class="grid g3">
+      <div class="feature"><h3>Business website</h3><p>A clear, fast, mobile-first website with your story, services and contact details.</p></div>
+      <div class="feature"><h3>Listings catalogue</h3><p>Show your houses, land or products with photos, prices and filters.</p></div>
+      <div class="feature"><h3>Social media links</h3><p>Connect your Facebook, TikTok and Instagram so every channel points to one trusted place.</p></div>
+      <div class="feature"><h3>WhatsApp enquiries</h3><p>Buttons and forms that send customers straight to your phone or inbox.</p></div>
+      <div class="feature"><h3>Found on Google</h3><p>Sensible titles, descriptions and structure so people can find you by search.</p></div>
+      <div class="feature"><h3>Brand and design</h3><p>Logo, colours and graphics that make your business look professional.</p></div>
+    </div>
+  </div></div>
+  <div class="section paper"><div class="wrap">
+    <div class="section-head"><div><span class="label">Our process</span><h2 style="margin-top:14px">From idea to live site</h2></div></div>
+    <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+      <div class="step"><b>01</b><h3>Discover</h3><p>We learn what you sell and who your customers are.</p></div>
+      <div class="step"><b>02</b><h3>Design</h3><p>You see the look and layout before we build.</p></div>
+      <div class="step"><b>03</b><h3>Build</h3><p>We build it and you review it on your phone.</p></div>
+      <div class="step"><b>04</b><h3>Launch</h3><p>We put it online and connect your channels.</p></div>
+      <div class="step"><b>05</b><h3>Support</h3><p>We help you keep it updated.</p></div>
+    </div>
+  </div></div>
+  <div class="section"><div class="wrap cols2 wide-l">
+    <div><span class="label">Built by</span><h2 style="margin:14px 0 18px">Alfred Vandi's<br>Tech Hub</h2><p class="lead">Geh Ples Studio is the website-building service of Alfred Vandi's Tech Hub. Prices depend on what you need, so request a quote and we will reply with a clear proposal.</p></div>
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start"><img src="assets/alfred-full.jpg" alt="Alfred Vandi, founder of Alfred Vandi's Tech Hub" width="900" height="1350" loading="lazy" style="width:min(300px,70%);height:auto;background:#000"><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="pill" href="#/contact?subject=website">Request a quote</a><a class="pill ghost" href="https://alfred-vandi-stechhub.vercel.app/" target="_blank" rel="noopener">Visit Tech Hub</a></div></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" data-view="about" hidden>
+  <div class="banner"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / About</div><h1 style="font-size:clamp(3.4rem,11vw,9rem)">About Geh Ples</h1></div></div>
+  <div class="section" style="border-top:0"><div class="wrap cols2 wide-l">
+    <div>
+      <span class="label">Our story</span>
+      <h2 style="margin:14px 0 22px">Geh Ples means<br>"Get a place"</h2>
+      <p class="lead">Geh Ples is a Krio name for what everyone in Freetown is looking for: a place to live, build, trade or settle.</p>
+      <p class="muted" style="margin-top:18px;max-width:640px">Today, finding a house, a plot of land or furniture often means word of mouth, street signs and posts scattered across social media. Geh Ples brings owners, agents and companies together with people who are searching, in one clear, searchable place.</p>
+      <p class="muted" style="margin-top:18px;max-width:640px">We work with property companies, agents and landlords in Freetown, and we check the details of listings before we mark them Verified.</p>
+    </div>
+    <div class="portrait-wrap"><img class="portrait" src="assets/alfred-portrait.jpg" alt="Alfred Vandi, founder of Geh Ples" width="1086" height="1448" loading="lazy"></div>
+  </div></div>
+  <div class="section"><div class="wrap cols2">
+    <div><span class="label">The founder</span><h2 style="margin:14px 0 18px">Alfred Vandi</h2><p class="lead">Software developer and graphic designer, and founder and CEO of Alfred Vandi's Tech Hub in Freetown.</p><p style="margin-top:26px"><a class="link" href="https://alfred-vandi-stechhub.vercel.app/" target="_blank" rel="noopener">Visit Alfred's website</a></p></div>
+    <div><span class="label">What Verified means</span><h2 style="margin:14px 0 18px;font-size:clamp(2.4rem,5vw,4rem)">Checked before<br>it is badged</h2>
+      <ul class="checklist">
+        <li>We confirmed the listing with the owner, agent or company</li>
+        <li>We checked who has the authority to sell or rent it</li>
+        <li>We confirmed the price and main details</li>
+        <li>We reviewed the photos supplied for the listing</li>
+      </ul>
+      <p class="hint">Listings without the badge have not been through this check yet. Always view a place in person before paying.</p>
+    </div>
+  </div></div>
+  <div class="section paper" id="safety"><div class="wrap cols2">
+    <div><span class="label">Stay safe</span><h2 style="margin:14px 0 18px">Common property<br>scam red flags</h2><p class="lead">If you notice any of these, pause and talk to us first.</p></div>
+    <ul class="redflags" style="--line:rgba(0,0,0,.18)">
+      <li>Asked to pay a deposit before seeing the place in person</li>
+      <li>Price is far lower than similar properties in that area</li>
+      <li>The owner will not meet you, or says they are "abroad"</li>
+      <li>Pressure to pay immediately or "someone else is coming"</li>
+      <li>No receipt, written agreement or proof of ownership</li>
+    </ul>
+  </div></div>
+  <div class="section" id="faq"><div class="wrap" style="max-width:980px">
+    <div class="section-head"><h2>Questions</h2></div>
+    <div id="faq-list"></div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" data-view="contact" hidden>
+  <div class="banner"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Contact</div><h1 style="font-size:clamp(3.4rem,11vw,9rem)">Get in touch</h1><p class="lead" style="margin-top:18px">Looking for a place, selling or renting, or need a website? Tell us what you need.</p></div></div>
+  <div class="wrap" style="padding-bottom:clamp(64px,9vw,120px)"><div class="cols2 wide-l">
+    <div class="panel">
+      <h3 style="font-size:2.4rem;margin-bottom:6px">Send us a message</h3>
+      <p class="hint" style="margin:0 0 18px">Your message is emailed straight to our team and we reply to the email you give us.</p>
+      <div class="form-success" role="status" id="contact-success"></div>
+      <div id="contact-after" class="hidden" style="margin-bottom:18px"><p class="hint" style="margin:0 0 10px">Send the same message another way:</p><div class="wa-links"><a class="pill sm" id="after-wa" target="_blank" rel="noopener">WhatsApp</a><a class="pill ghost sm" id="after-mail">Email</a></div></div>
+      <form id="contact-form" data-validate>
+        <div class="row2">
+          <div class="field"><label for="c-name">Full name *</label><input id="c-name" data-rules="required min" data-min="3" autocomplete="name"><div class="error-msg"></div></div>
+          <div class="field"><label for="c-email">Email *</label><input id="c-email" type="email" data-rules="required email" autocomplete="email"><div class="error-msg"></div></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="c-phone">Phone / WhatsApp *</label><input id="c-phone" type="tel" data-rules="required phone" placeholder="076 123456" autocomplete="tel"><div class="error-msg"></div></div>
+          <div class="field"><label for="c-subject">I want to *</label><select id="c-subject" data-rules="required"><option value="">Select...</option><option value="rent">Rent a place</option><option value="buy">Buy a house, land or furniture</option><option value="list">List my property</option><option value="partner">Partner as a company or agent</option><option value="website">Get a website built</option><option value="scam">Report a suspected scam</option><option value="general">Ask a general question</option></select><div class="error-msg"></div></div>
+        </div>
+        <div class="field hidden" id="c-org-wrap"><label for="c-org">Company / business name and what you sell *</label><input id="c-org" data-rules="orgreq" placeholder="e.g. ABC Realty: houses and land in Lumley"><div class="error-msg"></div></div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="c-website">Leave this empty</label><input id="c-website" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="c-message">Message *</label><textarea id="c-message" maxlength="600" data-rules="required min max" data-min="10" data-max="600"></textarea><div style="display:flex;justify-content:space-between;gap:10px"><div class="error-msg"></div><span class="hint" id="msg-count" style="margin-top:6px;white-space:nowrap">0 / 600</span></div></div>
+        <button class="pill block" type="submit">Send message</button>
+      </form>
+    </div>
+    <div>
+      <span class="label">Reach us</span>
+      <p style="margin-top:16px"><span class="open-now" id="open-now">Checking hours...</span></p>
+      <ul class="contact-list">
+        <li><strong>Email</strong><a href="mailto:musksmith065@gmail.com?subject=Geh%20Ples%20enquiry">musksmith065@gmail.com</a></li>
+        <li><strong>WhatsApp</strong><div class="wa-links"><a class="pill ghost sm" target="_blank" rel="noopener" href="https://wa.me/23272453619">+232 72 453619</a><a class="pill ghost sm" target="_blank" rel="noopener" href="https://wa.me/23273570802">+232 73 570802</a><a class="pill ghost sm" target="_blank" rel="noopener" href="https://wa.me/23279151473">+232 79 151473</a></div></li>
+        <li><strong>Active hours</strong>Monday to Sunday, 10:00am to 5:30pm</li>
+        <li><strong>Coverage</strong>Freetown and the Western Area, Sierra Leone</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- ACCOUNT -->
+<section class="view" data-view="account" hidden>
+  <div class="banner"><div class="wrap"><div class="crumbs"><a href="#/">Home</a> / Account</div><h1 style="font-size:clamp(3.4rem,11vw,9rem)">Your account</h1></div></div>
+  <div class="wrap" style="padding-bottom:clamp(64px,9vw,120px)">
+    <div class="auth-wrap" id="auth-area"><div class="panel">
+      <div class="tabs" role="tablist" id="auth-tabs">
+        <button type="button" class="active" data-tab="login" role="tab" aria-selected="true">Login</button>
+        <button type="button" data-tab="register" role="tab" aria-selected="false">Register</button>
+        <button type="button" data-tab="team" role="tab" aria-selected="false">Admin</button>
+      </div>
+      <div class="form-success" role="status" id="auth-success"></div>
+      <form id="form-login" data-validate>
+        <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" data-rules="required email" autocomplete="email"><div class="error-msg"></div></div>
+        <div class="field"><label for="l-password">Password</label><div class="pw-wrap"><input id="l-password" type="password" data-rules="required min" data-min="8" autocomplete="current-password"><button type="button" class="pw-toggle">Show</button></div><div class="error-msg"></div></div>
+        <button class="pill block" type="submit">Login</button>
+      </form>
+      <form id="form-register" class="hidden" data-validate>
+        <div class="field"><label for="reg-role">I am a</label><select id="reg-role" data-rules="required"><option value="">Select...</option><option value="member">Buyer or renter</option><option value="owner">Owner or agent</option><option value="company">Company</option></select><div class="error-msg"></div></div>
+        <div class="field"><label for="reg-name">Full name</label><input id="reg-name" data-rules="required min" data-min="3" autocomplete="name"><div class="error-msg"></div></div>
+        <div class="row2">
+          <div class="field"><label for="reg-email">Email</label><input id="reg-email" type="email" data-rules="required email unique" autocomplete="email"><div class="error-msg"></div></div>
+          <div class="field"><label for="reg-phone">Phone / WhatsApp</label><input id="reg-phone" type="tel" data-rules="required phone" placeholder="076 123456" autocomplete="tel"><div class="error-msg"></div></div>
+        </div>
+        <div class="field"><label for="reg-password">Password</label><div class="pw-wrap"><input id="reg-password" type="password" data-rules="required" data-strong autocomplete="new-password"><button type="button" class="pw-toggle">Show</button></div><div class="strength" id="strength"><i></i></div><div style="display:flex;justify-content:space-between"><div class="error-msg"></div><span class="hint" id="strength-text" style="margin-top:6px"></span></div></div>
+        <div class="field"><label for="reg-confirm">Confirm password</label><input id="reg-confirm" type="password" data-rules="required match" data-match="#reg-password" autocomplete="new-password"><div class="error-msg"></div></div>
+        <div class="field"><label class="checkbox"><input type="checkbox" id="reg-terms" data-rules="required"> I agree to the terms and safety guidelines. Owners, agents and companies: I agree my name, email and phone are sent to the Geh Ples team for verification.</label><div class="error-msg"></div></div>
+        <button class="pill block" type="submit">Create account</button>
+      </form>
+      <form id="form-team" class="hidden" data-validate>
+        <div class="form-note">Admin area. Only the site owner can publish listings.</div>
+        <div class="field"><label for="t-code">Access code</label><div class="pw-wrap"><input id="t-code" type="password" data-rules="required" autocomplete="off"><button type="button" class="pw-toggle">Show</button></div><div class="error-msg"></div></div>
+        <button class="pill block" type="submit">Enter admin</button>
+      </form>
+    </div></div>
+    <div class="auth-wrap hidden" id="user-area"></div>
+    <div class="hidden" id="portal-area"></div>
+  </div>
+</section>
+
+</main>
+
+<div class="modal hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <div class="modal-in"><div class="modal-bar"><a class="brand" href="#/browse" aria-label="Back to listings"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="226 50" transform="rotate(8 50 50)"/><path d="M27 57L50 36l23 21" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="68" r="5.5" fill="#FC3192"/></svg><span class="wm">Geh Ples</span></a><button class="modal-close" type="button" id="modal-close">Close ✕</button></div><div id="detail-root"></div></div>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-inner"><button class="lb-close" id="lb-close" type="button" aria-label="Close">✕</button>
+    <button class="lb-nav prev" id="lb-prev" type="button" aria-label="Previous photo">‹</button><div class="lb-img imgslot" id="lb-img"></div>
+    <button class="lb-nav next" id="lb-next" type="button" aria-label="Next photo">›</button><div class="lb-cap" id="lb-cap"></div></div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-big">Fen yu<br>ples.</div>
+    <div class="foot-grid">
+      <div><h4>Geh Ples</h4><p style="color:#A8A8A8;max-width:320px">Homes, land and property across Freetown and the Western Area, listed by owners and companies we know.</p></div>
+      <div><h4>Explore</h4><a href="#/browse?purpose=rent">Rent</a><a href="#/browse?purpose=sale">Buy</a><a href="#/browse">All listings</a><a href="#/about">About</a></div>
+      <div><h4>Business</h4><a href="#/partners">List with us</a><a href="#/studio">Studio</a><a href="#/contact">Contact</a><a href="#/account">Login / Register</a></div>
+      <div><h4>Reach us</h4><a href="mailto:musksmith065@gmail.com">musksmith065@gmail.com</a><a href="https://wa.me/23272453619" target="_blank" rel="noopener">WhatsApp +232 72 453619</a><p style="color:#A8A8A8;font-size:.9rem">Mon to Sun, 10am to 5:30pm<br>Freetown, Sierra Leone</p></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; <span id="year">2026</span> Geh Ples. All rights reserved.</span><span>A product of <a href="https://alfred-vandi-stechhub.vercel.app/" target="_blank" rel="noopener">Alfred Vandi's Tech Hub</a></span></div>
+  </div>
+</footer>
+
+<script>
+/* ===== Geh Ples: application script ===== */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rand = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
+  function sha256(s){
+  s=unescape(encodeURIComponent(s));
+  const rr=(v,a)=>(v>>>a)|(v<<(32-a)), mp=Math.pow, mx=mp(2,32);
+  const k=[], h0=[], comp={}; let pc=0;
+  for(let c=2;pc<64;c++){ if(!comp[c]){ for(let i=0;i<313;i+=c)comp[i]=c; h0[pc]=(mp(c,.5)*mx)|0; k[pc++]=(mp(c,1/3)*mx)|0; } }
+  const bitLen=s.length*8; s+='\x80'; while(s.length%64-56) s+='\x00';
+  const words=[];
+  for(let i=0;i<s.length;i++) words[i>>2]|=s.charCodeAt(i)<<((3-i)%4)*8;
+  words.push((bitLen/mx)|0, bitLen|0);
+  let hash=h0.slice(0,8);
+  for(let j=0;j<words.length;){
+    const w=words.slice(j,j+=16), old=hash; hash=hash.slice(0,8);
+    for(let i=0;i<64;i++){
+      const w15=w[i-15], w2=w[i-2], a=hash[0], e=hash[4];
+      const t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^(~e&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      const t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash); hash[4]=(hash[4]+t1)|0;
+    }
+    for(let i=0;i<8;i++) hash[i]=(hash[i]+old[i])|0;
+  }
+  let out=''; for(let i=0;i<8;i++) for(let j=3;j+1;j--){ const b=(hash[i]>>(j*8))&255; out+=(b<16?'0':'')+b.toString(16); }
+  return out;
+}
+
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  };
+
+  /* ================= SETTINGS ================= */
+  const BRAND = 'Geh Ples';
+  const CONTACT = { email: 'musksmith065@gmail.com', wa: ['23272453619', '23273570802', '23279151473'] };
+  const HOURS = { open: 10 * 60, close: 17 * 60 + 30 }; // Mon-Sun, Freetown time (UTC+0)
+  /* Admin (site owner). h = SHA-256 of "gcl-team-v1:lead:<access code>" (same code as before). */
+  const ADMIN = { id: 'lead', name: 'Alfred Vandi', role: 'Founder', h: '480d2b42baa9ac0413b2a14ce48e9f2653cd322b63e2e135f4a1c4aeb5866e02' };
+
+  /* ================= DATA ================= */
+  const AREAS = ['Aberdeen', 'Allen Town', 'Brookfields', 'Calaba Town', 'Central Freetown', 'Cline Town', 'Congo Cross', 'Goderich', 'Hastings', 'Hill Station', 'Jui', 'Juba', 'Kissy', 'Kossoh Town', 'Lakka', 'Lumley', 'Mount Aureol', 'Murray Town', 'New England Ville', 'Regent', 'Tower Hill', 'Waterloo', 'Wellington', 'Wilberforce', 'Other'];
+  const TYPES = ['House', 'Apartment', 'Room or hostel', 'Land', 'Commercial', 'Furniture'];
+  const FEATURES = ['Water supply', 'Electricity (EDSA)', 'Generator backup', 'Solar power', 'Security guard', 'Fenced compound', 'Parking', 'Wi-Fi', 'Furnished', 'Air conditioning', 'Title documents available', 'Road access'];
+  const CAT_ROWS = [
+    { label: 'Rent', q: 'purpose=rent', test: l => l.purpose === 'rent' },
+    { label: 'Buy', q: 'purpose=sale', test: l => l.purpose === 'sale' },
+    { label: 'Land', q: 'type=Land', test: l => l.type === 'Land' },
+    { label: 'Commercial', q: 'type=Commercial', test: l => l.type === 'Commercial' },
+    { label: 'Furniture', q: 'type=Furniture', test: l => l.type === 'Furniture' }
+  ];
+  const FAQ = [
+    ['What is Geh Ples?', 'Geh Ples is Krio for "get a place". It is a property platform where people in Freetown and the Western Area find homes and rooms to rent, houses and land to buy, commercial space and furniture.'],
+    ['Is it free to search?', 'Yes. Browsing, saving listings and sending enquiries is free for everyone.'],
+    ['What does "Verified" mean?', 'We confirmed the listing with the owner, agent or company, checked who has the authority to sell or rent it, and confirmed the main details. Listings without the badge have not been through this check yet.'],
+    ['How do I list a property or products?', 'Send us a message on the Contact page and choose "List my property" or "Partner as a company or agent". We will reply with the next steps.'],
+    ['Can you build a website for my business?', 'Yes. Geh Ples Studio designs and builds websites for property, land and furniture businesses. Request a quote on the Studio page.'],
+    ['What should I do if I suspect a scam?', 'Stop all payments and contact us straight away by WhatsApp or the Contact page. Never pay before viewing a place in person, and always ask for a receipt.']
+  ];
+  const HOUSE = '<svg class="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
+
+  /* Real listings go here (paste the code generated in the Admin area).
+     Photos: assets/listings/<ID>/1.jpg ... 4.jpg
+     Example:
+     { id: 'P001', title: '3-bedroom house in Lumley', purpose: 'sale', type: 'House', area: 'Lumley', price: 95000, currency: 'USD', period: '',
+       beds: 3, baths: 2, size: '60 x 80 ft', features: ['Water supply', 'Fenced compound'], desc: '...', partner: 'Company name', verified: true, listed: '2026-12-27' } */
+  const LIVE = [];
+  const posted = () => store.get('gcl_posted', []);
+  const allListings = () => LIVE.concat(posted()).sort((a, b) => String(b.listed || '').localeCompare(String(a.listed || '')));
+  const getListing = id => allListings().find(l => l.id === id);
+
+  /* ================= HELPERS ================= */
+  const fmtNum = n => Number(n).toLocaleString('en-US');
+  const priceText = l => (l.currency === 'USD' ? 'US$ ' : 'Le ') + fmtNum(l.price);
+  const priceHtml = l => `${priceText(l)}${l.purpose === 'rent' ? ' <small>/ ' + esc(l.period || 'month') + '</small>' : ''}`;
+  const PURPOSE_LABEL = { rent: 'For rent', sale: 'For sale' };
+  function toast(msg) {
+    let t = $('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  const EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+  function imgBase(base, alt) { return `<img src="${esc(base)}.jpg" alt="${esc(alt || '')}" loading="lazy" decoding="async" data-base="${esc(base)}" data-i="0" onerror="GPL.next(this)">`; }
+  function listingPhoto(l, n) {
+    if (l.photosData) return l.photosData[n - 1] ? `<img src="${l.photosData[n - 1]}" alt="">` : '';
+    return imgBase(`assets/listings/${l.id}/${n}`, '');
+  }
+  const whatsapp = (text, n = 0) => `https://wa.me/${CONTACT.wa[n]}?text=${encodeURIComponent(text)}`;
+  const shortPath = () => location.origin + location.pathname;
+
+  /* ================= MOBILE MENU ================= */
+  const menuBtn = $('#menu-btn'), drawer = $('#drawer');
+  function closeMenu() { drawer.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('noscroll'); }
+  menuBtn.addEventListener('click', () => { const o = drawer.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); document.body.classList.toggle('noscroll', o); });
+  drawer.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  window.addEventListener('resize', () => { if (innerWidth >= 980) closeMenu(); });
+
+  /* ================= SAVED LISTINGS ================= */
+  const getSaved = () => store.get('gcl_saved', []);
+  function updateSavedCount() { $$('[data-saved-count]').forEach(el => el.textContent = getSaved().length); }
+  function toggleSave(id) {
+    const s = getSaved(), i = s.indexOf(id);
+    if (i > -1) { s.splice(i, 1); toast('Removed from saved'); } else { s.push(id); toast('Saved to your list'); }
+    store.set('gcl_saved', s); updateSavedCount();
+    const on = s.includes(id);
+    $$(`.save-btn[data-id="${id}"]`).forEach(b => { b.classList.toggle('saved', on); b.setAttribute('aria-pressed', on); });
+    $$(`[data-save][data-id="${id}"]`).forEach(b => b.textContent = on ? 'Saved ♥' : 'Save listing ♡');
+    if (currentView === 'browse' && $('#f-saved').checked) applyFilters();
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('.save-btn, [data-save]'); if (b) { e.preventDefault(); toggleSave(b.dataset.id); } });
+
+  /* ================= LISTING CARD ================= */
+  function card(l) {
+    const saved = getSaved().includes(l.id);
+    return `<article class="lcard">
+      <div class="lthumb imgslot">${HOUSE}${listingPhoto(l, 1)}
+        <a href="#/listing/${esc(l.id)}" style="position:absolute;inset:0;z-index:1" aria-label="View ${esc(l.title)}"></a>
+        <div class="tags"><span class="badge line">${PURPOSE_LABEL[l.purpose] || 'Listing'}</span>${l.verified ? '<span class="badge">Verified</span>' : ''}</div>
+        <button class="save-btn ${saved ? 'saved' : ''}" data-id="${esc(l.id)}" type="button" aria-label="Save ${esc(l.title)}" aria-pressed="${saved}"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1.1 8.7 3 5.5 6.2 5.5c2 0 3.2 1 3.8 2 .6-1 1.8-2 3.8-2 3.2 0 5.1 3.2 3.7 6.4C19.5 16.4 12 21 12 21z"/></svg></button>
+      </div>
+      <div class="lbody">
+        <div class="lmeta">${esc(l.area)} · ${esc(l.type)}</div>
+        <h3><a href="#/listing/${esc(l.id)}">${esc(l.title)}</a></h3>
+        <div class="lprice">${priceHtml(l)}</div>
+        <div class="facts">${l.beds ? `<span>${l.beds} bed${l.beds > 1 ? 's' : ''}</span>` : ''}${l.baths ? `<span>${l.baths} bath${l.baths > 1 ? 's' : ''}</span>` : ''}${l.size ? `<span>${esc(l.size)}</span>` : ''}</div>
+      </div></article>`;
+  }
+
+  /* ================= STATIC CONTENT ================= */
+  $$('select[data-fill="area"]').forEach(s => AREAS.forEach(a => s.add(new Option(a, a))));
+  $$('select[data-fill="type"]').forEach(s => TYPES.forEach(t => s.add(new Option(t, t))));
+  $('#year').textContent = new Date().getFullYear();
+  $('#faq-list').innerHTML = FAQ.map(f => `<div class="acc-item"><button class="acc-btn" type="button" aria-expanded="false">${esc(f[0])}</button><div class="acc-panel">${esc(f[1])}</div></div>`).join('');
+  $$('.acc-btn').forEach(btn => btn.addEventListener('click', () => { const o = btn.getAttribute('aria-expanded') === 'true'; btn.setAttribute('aria-expanded', !o); btn.nextElementSibling.classList.toggle('open', !o); }));
+
+  /* ================= OPEN-NOW INDICATOR ================= */
+  function updateOpen() {
+    const d = new Date(), m = d.getUTCHours() * 60 + d.getUTCMinutes(), el = $('#open-now'); if (!el) return;
+    const open = m >= HOURS.open && m < HOURS.close;
+    el.classList.toggle('closed', !open);
+    el.textContent = open ? 'Open now · until 5:30pm' : 'Closed now · opens daily at 10:00am';
+  }
+  updateOpen(); setInterval(updateOpen, 60000);
+
+  /* ================= FORM VALIDATION ENGINE ================= */
+  const users = () => store.get('gcl_users', []);
+  const findUser = email => users().find(u => u.email === String(email).trim().toLowerCase());
+  const subjectVal = () => ($('#c-subject') || {}).value;
+  const needsOrg = () => ['list', 'partner', 'website'].includes(subjectVal());
+  const R = {
+    required: (v, el) => el.type === 'checkbox' ? el.checked : v.trim() !== '',
+    email: v => v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    phone: v => v === '' || /^(\+232|0)\s?\d{2}[\s-]?\d{6}$/.test(v.trim()),
+    min: (v, el) => v === '' || v.trim().length >= +el.dataset.min,
+    max: (v, el) => v.length <= +el.dataset.max,
+    match: (v, el) => v === $(el.dataset.match).value,
+    unique: v => v === '' || !findUser(v),
+    orgreq: v => !needsOrg() || v.trim() !== '',
+    num: (v, el) => v === '' || (+v >= +el.dataset.nmin && +v <= +el.dataset.nmax),
+    verchk: (v, el) => !$('#p-ver') || !$('#p-ver').checked || el.checked,
+    futuredate: v => v === '' || (new Date(v) <= new Date())
+  };
+  const MSG = {
+    required: 'This field is required.', email: 'Enter a valid email, e.g. name@example.com.',
+    phone: 'Enter a valid Sierra Leone number, e.g. 076 123456 or +232 76 123456.',
+    min: el => `Please enter at least ${el.dataset.min} characters.`, max: el => `Maximum ${el.dataset.max} characters.`,
+    match: 'Passwords do not match.', unique: 'An account with this email already exists. Please log in.',
+    orgreq: 'Please tell us your company or business name.', num: el => `Enter a number between ${el.dataset.nmin} and ${el.dataset.nmax}.`,
+    verchk: 'Tick this to mark the listing as Verified.', futuredate: 'The date cannot be in the future.'
+  };
+  const visible = el => !el.closest('.hidden');
+  function check(el) {
+    const wrap = el.closest('.field'), err = $('.error-msg', wrap); let m = '';
+    if (!visible(el)) { if (err) err.textContent = ''; wrap.classList.remove('invalid', 'valid'); return true; }
+    for (const r of (el.dataset.rules || '').split(' ').filter(Boolean)) {
+      if (!R[r](el.value, el)) { const x = MSG[r]; m = typeof x === 'function' ? x(el) : x; break; }
+    }
+    if (!m && el.dataset.strong !== undefined && el.value && !(el.value.length >= 8 && /[0-9]/.test(el.value) && /[A-Za-z]/.test(el.value))) m = 'Use 8+ characters with letters and numbers.';
+    if (err) err.textContent = m;
+    wrap.classList.toggle('invalid', !!m); wrap.classList.toggle('valid', !m && el.value !== '' && el.type !== 'checkbox');
+    el.setAttribute('aria-invalid', !!m);
+    return !m;
+  }
+  function bindForm(form, onValid) {
+    form.setAttribute('novalidate', '');
+    const fields = () => $$('[data-rules]', form);
+    fields().forEach(el => { el.addEventListener('blur', () => check(el)); el.addEventListener('input', () => { if (el.closest('.field').classList.contains('invalid')) check(el); }); el.addEventListener('change', () => check(el)); });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const res = fields().map(check);
+      if (!res.every(Boolean)) { fields()[res.indexOf(false)].focus(); toast('Please fix the highlighted fields'); return; }
+      onValid(form);
+    });
+  }
+  function resetForm(form) { form.reset(); $$('.field', form).forEach(f => f.classList.remove('valid', 'invalid')); $$('.error-msg', form).forEach(e => e.textContent = ''); }
+
+  /* ================= SESSIONS ================= */
+  const session = () => { const s = store.get('gcl_session', null); return s ? findUser(s.email) : null; };
+  const adminSession = () => { try { return JSON.parse(sessionStorage.getItem('gcl_team')); } catch (e) { return null; } };
+  function refreshAccountLink() {
+    const t = adminSession(), u = session();
+    const txt = t ? 'Admin' : u ? 'Hi, ' + u.name.split(' ')[0] : 'Login';
+    $('#account-link').textContent = txt; $('#account-link-m').textContent = t ? 'Admin' : u ? 'Hi, ' + u.name.split(' ')[0] : 'Login / Register';
+  }
+
+  /* ================= ROUTER ================= */
+  const VIEWS = { '': 'home', browse: 'browse', rooms: 'browse', listing: 'browse', room: 'browse', partners: 'partners', studio: 'studio', about: 'about', contact: 'contact', account: 'account' };
+  const TITLES = { home: 'Homes, land and property in Freetown', browse: 'Listings', partners: 'List with us', studio: 'Studio: websites for property businesses', about: 'About', contact: 'Contact', account: 'Account' };
+  const NAVMAP = (v, q) => v === 'browse' ? (q.get('purpose') === 'rent' ? 'rent' : q.get('purpose') === 'sale' ? 'buy' : 'browse') : v;
+  let currentView = null, navCount = 0;
+  function parseHash() { const h = location.hash.replace(/^#\/?/, ''), [path, qs] = h.split('?'), p = path.split('/'); return { name: p[0], arg: p[1], q: new URLSearchParams(qs || '') }; }
+  function route() {
+    const r = parseHash(); let v = VIEWS[r.name]; if (!v) v = 'home';
+    const prev = currentView, opening = r.name === 'listing' || r.name === 'room';
+    if (!opening) closeDetail(false);
+    $$('.view').forEach(s => s.hidden = s.dataset.view !== v);
+    const navKey = NAVMAP(v, r.q);
+    $$('[data-nav]').forEach(a => { const on = a.dataset.nav === navKey; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $$('#drawer a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === (location.hash || '#/')));
+    document.title = TITLES[v] + ' | ' + BRAND;
+    if (opening) {
+      if (prev !== 'browse') { initBrowse(new URLSearchParams()); window.scrollTo(0, 0); }
+      openDetail(r.arg);
+    } else {
+      ({ home: initHome, browse: () => initBrowse(r.q), contact: () => initContact(r.q), account: () => initAccount(r.q) }[v] || (() => {}))();
+      window.scrollTo(0, 0); $('#main').focus({ preventScroll: true });
+    }
+    currentView = v; navCount++;
+    $('#backbar').hidden = (v === 'home');
+  }
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#back-btn')) { if (navCount > 1 && history.length > 1) history.back(); else location.hash = '#/'; } });
+  window.addEventListener('hashchange', route);
+
+  /* ================= HOME ================= */
+  let heroPurpose = 'rent';
+  $$('.seg button').forEach(b => b.addEventListener('click', () => { heroPurpose = b.dataset.purpose; $$('.seg button').forEach(x => x.classList.toggle('on', x === b)); }));
+  function initHome() {
+    const all = allListings();
+    $('#cat-rows').innerHTML = CAT_ROWS.map(c => { const n = all.filter(c.test).length; return `<a class="row-link" href="#/browse?${c.q}"><h3>${c.label}</h3><span>${n ? n + (n === 1 ? ' listing' : ' listings') : 'Coming soon'}</span></a>`; }).join('');
+    const sec = $('#featured-section');
+    if (all.length) { sec.hidden = false; $('#featured-listings').innerHTML = all.slice(0, 3).map(card).join(''); } else sec.hidden = true;
+  }
+  $('#hero-search').addEventListener('submit', e => {
+    e.preventDefault();
+    const p = new URLSearchParams(); p.set('purpose', heroPurpose);
+    if ($('#h-type').value) p.set('type', $('#h-type').value); if ($('#h-area').value) p.set('area', $('#h-area').value);
+    location.hash = '#/browse?' + p.toString();
+  });
+
+  /* ================= BROWSE: search, filter, sort ================= */
+  const F = { q: $('#f-q'), purpose: $('#f-purpose'), type: $('#f-type'), area: $('#f-area'), cur: $('#f-cur'), max: $('#f-max'), sort: $('#f-sort'), ver: $('#f-ver'), saved: $('#f-saved') };
+  function applyFilters() {
+    const q = F.q.value.trim().toLowerCase(), sv = getSaved(), max = F.max.value === '' ? null : +F.max.value, all = allListings();
+    let list = all.filter(l =>
+      (!q || [l.title, l.area, l.type, l.partner, l.desc, PURPOSE_LABEL[l.purpose]].join(' ').toLowerCase().includes(q)) &&
+      (!F.purpose.value || l.purpose === F.purpose.value) && (!F.type.value || l.type === F.type.value) && (!F.area.value || l.area === F.area.value) &&
+      (!F.cur.value || l.currency === F.cur.value) && (max === null || !F.cur.value || l.price <= max) &&
+      (!F.ver.checked || l.verified) && (!F.saved.checked || sv.includes(l.id)));
+    const canSort = !!F.cur.value;
+    $('#sort-hint').textContent = (F.sort.value && !canSort) ? 'Choose a currency to sort by price. Showing newest first.' : (max !== null && !canSort ? 'Choose a currency to apply the max price.' : '');
+    if (canSort && F.sort.value === 'low') list.sort((a, b) => a.price - b.price);
+    if (canSort && F.sort.value === 'high') list.sort((a, b) => b.price - a.price);
+    $('#listing-grid').innerHTML = list.map(card).join('');
+    $('#result-count').textContent = list.length + (list.length === 1 ? ' listing' : ' listings');
+    const em = $('#empty');
+    if (list.length === 0) {
+      em.classList.remove('hidden');
+      em.innerHTML = all.length === 0
+        ? '<h3>Listings are on the way</h3><p>We are adding properties, land and furniture from owners and partner companies in Freetown. Own or sell property? Be among the first to list.</p><a class="pill" href="#/contact?subject=list">List my property</a> <a class="pill ghost" href="#/contact?subject=rent">Tell us what you need</a>'
+        : '<h3>No matches</h3><p>Try a different area or type, a higher budget, or reset the filters.</p><button class="pill ghost" type="button" id="empty-reset">Reset filters</button>';
+      const b = $('#empty-reset'); if (b) b.addEventListener('click', resetFilters);
+    } else em.classList.add('hidden');
+    const t = F.purpose.value === 'rent' ? 'For rent' : F.purpose.value === 'sale' ? 'For sale' : 'All listings';
+    $('#browse-title').textContent = F.type.value ? (F.type.value + (F.purpose.value ? ': ' + t.toLowerCase() : '')) : t;
+    return list.length;
+  }
+  function resetFilters() { Object.values(F).forEach(el => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; }); applyFilters(); }
+  Object.values(F).forEach(el => el.addEventListener('input', applyFilters));
+  $('#filters').addEventListener('submit', e => e.preventDefault());
+  $('#f-reset').addEventListener('click', resetFilters);
+  function initBrowse(q) {
+    resetFilters.call(null);
+    F.q.value = q.get('q') || ''; F.purpose.value = q.get('purpose') || ''; F.type.value = q.get('type') || ''; F.area.value = q.get('area') || '';
+    F.cur.value = q.get('cur') || ''; F.max.value = q.get('max') || ''; F.saved.checked = q.get('saved') === '1';
+    applyFilters();
+  }
+
+  /* ================= MAIL: form-to-email relay (no backend code to write) ================= */
+  const MAIL_TO = 'musksmith065@gmail.com';
+  const MAIL_ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL_TO;
+  const WEB3FORMS_KEY = 'b260cc8f-3cd3-4ab9-ac10-49eaf183723a'; // public key, designed for client-side use
+  let lastSend = 0;
+  async function postJSON(url, body, ms) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
+      const j = await r.json().catch(() => ({}));
+      return r.ok && (j.success === true || j.success === 'true');
+    } catch (e) { return false; } finally { clearTimeout(timer); }
+  }
+  async function sendMail(fields) {
+    const body = Object.assign({ _template: 'table', _captcha: 'false' }, fields);
+    if (fields.email) body._replyto = fields.email;
+    for (let i = 0; i < 2; i++) { if (await postJSON(MAIL_ENDPOINT, body, 20000)) return true; }
+    if (WEB3FORMS_KEY) {
+      const w = Object.assign({ access_key: WEB3FORMS_KEY, subject: fields._subject || BRAND + ' message', from_name: fields.name || 'Website visitor' }, fields);
+      if (fields.email) w.replyto = fields.email;
+      delete w._subject;
+      if (await postJSON('https://api.web3forms.com/submit', w, 20000)) return true;
+    }
+    return false;
+  }
+  function showNote(box, text, ok) { box.textContent = text; box.classList.add('show'); box.classList.toggle('warn', !ok); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  const sentReqs = () => store.get('gcl_reqs', []);
+
+  /* ================= LISTING DETAILS: pop-up with gallery, lightbox and enquiry ================= */
+  let gIdx = 0, gListing = null;
+  const NPH = 4;
+  function showSlide(i) {
+    gIdx = (i + NPH) % NPH;
+    const main = $('#g-main'); if (!main) return;
+    main.innerHTML = HOUSE + listingPhoto(gListing, gIdx + 1);
+    $$('#g-thumbs button').forEach((b, j) => b.classList.toggle('active', j === gIdx));
+    $('#lb-img').innerHTML = HOUSE + listingPhoto(gListing, gIdx + 1);
+    $('#lb-cap').textContent = `Photo ${gIdx + 1} of ${NPH}`;
+  }
+  function closeDetail(updateHash) {
+    const m = $('#detail-modal'); if (m.classList.contains('hidden')) return;
+    m.classList.add('hidden'); document.body.classList.remove('noscroll'); $('#lightbox').classList.remove('open');
+    document.title = TITLES.browse + ' | ' + BRAND;
+    if (updateHash && /^#\/(listing|room)\//.test(location.hash)) history.replaceState(null, '', '#/browse');
+  }
+  function openDetail(id) {
+    const l = getListing(id), box = $('#detail-root'), m = $('#detail-modal');
+    if (!l) { box.innerHTML = '<div class="empty"><h3>Listing not found</h3><p>It may have been removed or sold.</p><a class="pill" href="#/browse">See all listings</a></div>'; m.classList.remove('hidden'); document.body.classList.add('noscroll'); return; }
+    gListing = l; document.title = l.title + ' | ' + BRAND;
+    const saved = getSaved().includes(l.id);
+    box.innerHTML = `<div class="details">
+      <div>
+        <div class="gallery-main imgslot" id="g-main" role="button" tabindex="0" aria-label="Open photo viewer"></div>
+        <div class="thumbs" id="g-thumbs">${[0, 1, 2, 3].map(i => `<button type="button" class="imgslot" aria-label="Show photo ${i + 1}">${HOUSE}${listingPhoto(l, i + 1)}</button>`).join('')}</div>
+      </div>
+      <aside>
+        <p class="tags" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px"><span class="badge line">${PURPOSE_LABEL[l.purpose] || 'Listing'}</span>${l.verified ? '<span class="badge">Verified</span>' : ''}</p>
+        <h2 id="d-title" style="font-size:clamp(2.6rem,6vw,4.4rem)">${esc(l.title)}</h2>
+        <div class="lmeta" style="margin:14px 0 18px">${esc(l.area)} · ${esc(l.type)}${l.partner ? ' · ' + esc(l.partner) : ''}</div>
+        <div class="d-price">${priceHtml(l)}</div>
+        <div class="facts" style="margin:12px 0 4px">${l.beds ? `<span>${l.beds} bed${l.beds > 1 ? 's' : ''}</span>` : ''}${l.baths ? `<span>${l.baths} bath${l.baths > 1 ? 's' : ''}</span>` : ''}${l.size ? `<span>${esc(l.size)}</span>` : ''}</div>
+        <p class="muted" style="margin-top:20px">${esc(l.desc)}</p>
+        ${(l.features || []).length ? `<ul class="amen">${l.features.map(a => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
+        <p class="hint" style="margin-top:16px">${l.verified ? 'Verified by the Geh Ples team.' : 'Not yet verified by Geh Ples.'} Owner contact details are shared by our team when you arrange a viewing. Never pay before viewing in person.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:24px 0"><button class="pill ghost sm" type="button" data-save data-id="${esc(l.id)}">${saved ? 'Saved ♥' : 'Save listing ♡'}</button><button class="pill ghost sm" type="button" id="share-btn">Copy link</button></div>
+        <div class="panel"><h3 style="font-size:2rem;margin-bottom:16px">Send an enquiry</h3>
+          <div class="form-success" role="status" id="enq-success"></div>
+          <form id="enq-form" data-validate>
+            <div class="field"><label for="e-name">Full name</label><input id="e-name" data-rules="required min" data-min="3" autocomplete="name"><div class="error-msg"></div></div>
+            <div class="field"><label for="e-phone">Phone / WhatsApp</label><input id="e-phone" type="tel" data-rules="required phone" placeholder="076 123456" autocomplete="tel"><div class="error-msg"></div></div>
+            <div class="field"><label for="e-email">Email (so we can reply)</label><input id="e-email" type="email" data-rules="email" autocomplete="email"><div class="error-msg"></div></div>
+            <div class="field"><label for="e-msg">Message</label><textarea id="e-msg" style="min-height:90px" data-rules="required min" data-min="10" placeholder="When would you like to view?"></textarea><div class="error-msg"></div></div>
+            <button class="pill block" type="submit">Send enquiry</button>
+          </form>
+          <a class="pill ghost block" style="margin-top:12px" target="_blank" rel="noopener" href="${whatsapp('Hello Geh Ples, I am interested in "' + l.title + '" (' + l.id + '). ' + shortPath() + '#/listing/' + l.id)}">Chat on WhatsApp</a>
+        </div>
+      </aside></div>`;
+    $$('#g-thumbs button').forEach((b, i) => b.addEventListener('click', () => showSlide(i)));
+    const main = $('#g-main'); main.addEventListener('click', () => $('#lightbox').classList.add('open'));
+    main.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#lightbox').classList.add('open'); } });
+    $('#share-btn').addEventListener('click', () => { const url = shortPath() + '#/listing/' + l.id; (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Link copied'), () => prompt('Copy this link:', url)); });
+    const u = session(); if (u) { $('#e-name').value = u.name; $('#e-phone').value = u.phone; $('#e-email').value = u.email; }
+    bindForm($('#enq-form'), async f => {
+      const btn = $('button[type=submit]', f); btn.disabled = true; btn.textContent = 'Sending...';
+      const ok = await sendMail({ _subject: `Enquiry: ${l.title} (${l.id})`, name: $('#e-name').value.trim(), phone: $('#e-phone').value.trim(), email: $('#e-email').value.trim(), listing: `${l.title} (${l.id}), ${priceText(l)}`, message: $('#e-msg').value.trim() });
+      btn.disabled = false; btn.textContent = 'Send enquiry';
+      if (ok) { showNote($('#enq-success'), 'Enquiry sent! Our team will contact you during active hours (10am to 5:30pm).', true); resetForm(f); }
+      else showNote($('#enq-success'), 'We could not send this automatically. Please tap "Chat on WhatsApp" below or email ' + CONTACT.email + '.', false);
+    });
+    showSlide(0); m.classList.remove('hidden'); document.body.classList.add('noscroll'); m.scrollTop = 0;
+  }
+  $('#modal-close').addEventListener('click', () => { closeDetail(true); });
+  $('#detail-modal .brand').addEventListener('click', e => { e.preventDefault(); closeDetail(true); });
+  $('#lb-close').addEventListener('click', () => $('#lightbox').classList.remove('open'));
+  $('#lb-prev').addEventListener('click', () => showSlide(gIdx - 1));
+  $('#lb-next').addEventListener('click', () => showSlide(gIdx + 1));
+  $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') $('#lightbox').classList.remove('open'); });
+  document.addEventListener('keydown', e => {
+    const lb = $('#lightbox');
+    if (lb.classList.contains('open')) { if (e.key === 'Escape') lb.classList.remove('open'); if (e.key === 'ArrowLeft') showSlide(gIdx - 1); if (e.key === 'ArrowRight') showSlide(gIdx + 1); }
+    else if (e.key === 'Escape') { closeDetail(true); closeMenu(); }
+  });
+
+  /* ================= CONTACT (sends a real email to the team) ================= */
+  const subjLabel = { rent: 'Wants to rent a place', buy: 'Wants to buy (house, land or furniture)', list: 'Wants to list a property', partner: 'Company / agent partnership', website: 'Website request (Studio)', scam: 'Suspected scam report', general: 'General question' };
+  function syncSubject() { $('#c-org-wrap').classList.toggle('hidden', !needsOrg()); }
+  $('#c-subject').addEventListener('change', syncSubject);
+  $('#c-message').addEventListener('input', e => $('#msg-count').textContent = e.target.value.length + ' / 600');
+  bindForm($('#contact-form'), async f => {
+    if ($('#c-website').value) return; // honeypot: bots fill this hidden field
+    if (Date.now() - lastSend < 15000) { toast('Please wait a few seconds before sending again'); return; }
+    const d = { name: $('#c-name').value.trim(), email: $('#c-email').value.trim().toLowerCase(), phone: $('#c-phone').value.trim(), subj: $('#c-subject').value, org: $('#c-org').value.trim(), text: $('#c-message').value.trim() };
+    const btn = $('button[type=submit]', f); btn.disabled = true; btn.textContent = 'Sending...';
+    const ok = await sendMail({ _subject: `${BRAND}: ${subjLabel[d.subj]} (${d.name})`, name: d.name, email: d.email, phone: d.phone, topic: subjLabel[d.subj], company: d.org, message: d.text });
+    btn.disabled = false; btn.textContent = 'Send message';
+    const body = `Hello Geh Ples,\n\n${d.text}\n\nTopic: ${subjLabel[d.subj]}${d.org ? '\nCompany: ' + d.org : ''}\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}`;
+    $('#after-wa').href = whatsapp(body); $('#after-mail').href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(BRAND + ': ' + subjLabel[d.subj])}&body=${encodeURIComponent(body)}`;
+    if (ok) {
+      lastSend = Date.now(); $('#contact-after').classList.add('hidden');
+      if (d.subj === 'list' || d.subj === 'partner') { const a = sentReqs(); if (!a.includes(d.email)) { a.push(d.email); store.set('gcl_reqs', a); } }
+      showNote($('#contact-success'), 'Thank you! Your message has been emailed to our team. We will reply to ' + d.email + ' during active hours.', true);
+      resetForm(f); $('#msg-count').textContent = '0 / 600'; syncSubject();
+    } else {
+      $('#contact-after').classList.remove('hidden');
+      showNote($('#contact-success'), 'We could not send your message automatically (check your connection). Your text is kept below. Please use the WhatsApp or Email buttons to send it instead.', false);
+    }
+  });
+  function initContact(q) {
+    $('#contact-success').classList.remove('show'); $('#contact-after').classList.add('hidden');
+    if (q.get('subject') && subjLabel[q.get('subject')]) $('#c-subject').value = q.get('subject');
+    const u = session(); if (u) { if (!$('#c-name').value) $('#c-name').value = u.name; if (!$('#c-email').value) $('#c-email').value = u.email; if (!$('#c-phone').value) $('#c-phone').value = u.phone; }
+    syncSubject(); updateOpen();
+  }
+
+  /* ================= ACCOUNT: login / register / admin ================= */
+  const pwHash = (salt, pw) => sha256(salt + ':' + pw);
+  function setTab(tab) {
+    $$('#auth-tabs button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
+    ['login', 'register', 'team'].forEach(t => $('#form-' + t).classList.toggle('hidden', t !== tab));
+    $('#auth-success').classList.remove('show');
+  }
+  $$('#auth-tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $$('.pw-toggle').forEach(b => b.addEventListener('click', () => { const i = b.previousElementSibling, show = i.type === 'password'; i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; }));
+  $('#reg-password').addEventListener('input', e => {
+    const v = e.target.value; let s = 0; if (v.length >= 8) s++; if (/[A-Z]/.test(v)) s++; if (/[0-9]/.test(v)) s++; if (/[^A-Za-z0-9]/.test(v)) s++;
+    const bar = $('#strength i'); bar.style.width = (s * 25) + '%'; bar.style.background = ['#FF8A8A', '#FF8A8A', '#F2C14E', '#BFE8A0', '#7BE3A0'][s];
+    $('#strength-text').textContent = v ? ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'][s] : '';
+  });
+  const ROLE_NAME = { member: 'Buyer or renter', owner: 'Owner or agent', company: 'Company' };
+  bindForm($('#form-register'), f => {
+    const role = $('#reg-role').value, salt = rand(), email = $('#reg-email').value.trim().toLowerCase(), name = $('#reg-name').value.trim(), phone = $('#reg-phone').value.trim();
+    const u = users(); u.push({ email, name, phone, role, salt, hash: pwHash(salt, $('#reg-password').value), created: Date.now() });
+    store.set('gcl_users', u); store.set('gcl_session', { email }); resetForm(f); $('#strength i').style.width = '0'; $('#strength-text').textContent = '';
+    toast('Account created'); refreshAccountLink(); initAccount(new URLSearchParams());
+    if (role !== 'member') sendMail({ _subject: `New ${ROLE_NAME[role]} registration: ${name}`, name, email, phone, role: ROLE_NAME[role], note: 'Account created on the website. Passwords are never sent.' }).then(ok => { if (!ok) toast('Account created. Please also message us on Contact so we can verify you.'); });
+  });
+  bindForm($('#form-login'), f => {
+    const u = findUser($('#l-email').value);
+    if (!u || u.hash !== pwHash(u.salt, $('#l-password').value)) { const w = $('#l-password').closest('.field'); $('.error-msg', w).textContent = 'Incorrect email or password.'; w.classList.add('invalid'); return; }
+    store.set('gcl_session', { email: u.email }); resetForm(f); toast('Welcome back, ' + u.name.split(' ')[0]); refreshAccountLink(); initAccount(new URLSearchParams());
+  });
+  bindForm($('#form-team'), f => {
+    const fails = +(sessionStorage.getItem('gcl_fail') || 0), until = +(sessionStorage.getItem('gcl_lock') || 0), errBox = $('#t-code').closest('.field');
+    if (Date.now() < until) { $('.error-msg', errBox).textContent = 'Too many attempts. Try again in a minute.'; errBox.classList.add('invalid'); return; }
+    if (sha256('gcl-team-v1:' + ADMIN.id + ':' + $('#t-code').value.trim()) !== ADMIN.h) {
+      const n = fails + 1; sessionStorage.setItem('gcl_fail', n); if (n >= 5) { sessionStorage.setItem('gcl_lock', Date.now() + 60000); sessionStorage.setItem('gcl_fail', 0); }
+      $('.error-msg', errBox).textContent = 'Incorrect access code.'; errBox.classList.add('invalid'); return;
+    }
+    sessionStorage.setItem('gcl_fail', 0); sessionStorage.setItem('gcl_team', JSON.stringify({ id: ADMIN.id, name: ADMIN.name, role: ADMIN.role }));
+    resetForm(f); toast('Welcome, ' + ADMIN.name.split(' ')[0]); refreshAccountLink(); initAccount(new URLSearchParams());
+  });
+  function logoutAll() { store.set('gcl_session', null); sessionStorage.removeItem('gcl_team'); refreshAccountLink(); initAccount(new URLSearchParams()); toast('Logged out'); }
+  function initAccount(q) {
+    const t = adminSession(), u = session();
+    $('#auth-area').classList.toggle('hidden', !!(t || u)); $('#user-area').classList.toggle('hidden', !(u && !t)); $('#portal-area').classList.toggle('hidden', !t);
+    if (t) return renderPortal(t);
+    if (u) return renderUser(u);
+    setTab(['login', 'register', 'team'].includes(q.get('tab')) ? q.get('tab') : 'login');
+  }
+  function renderUser(u) {
+    const reqSent = sentReqs().includes(u.email), isPro = u.role !== 'member';
+    const step = (ok, txt) => `<li style="padding:6px 0;${ok ? 'color:#fff' : 'color:var(--muted)'}">${ok ? '✓' : '○'} ${txt}</li>`;
+    $('#user-area').innerHTML = `<div class="panel"><h3 style="font-size:2.6rem">Hello, ${esc(u.name.split(' ')[0])}</h3>
+      <p class="muted">${esc(ROLE_NAME[u.role] || '')} · ${esc(u.email)} · ${esc(u.phone)}</p>
+      ${!isPro ? `<p style="margin:18px 0">You have <strong>${getSaved().length}</strong> saved listing(s).</p><a class="pill" href="#/browse">Browse listings</a> <a class="pill ghost" href="#/browse?saved=1">My saved</a>` : `
+      <h3 style="margin-top:22px;font-size:1.8rem">Your listing progress</h3>
+      <ul style="list-style:none;margin:10px 0 18px">${step(true, 'Account created (our team was notified)') + step(reqSent, 'Listing request sent to our team') + step(false, 'We verify your details and publish your listings')}</ul>
+      ${reqSent ? '<p class="hint">We will contact you about the next steps.</p>' : '<a class="pill" href="#/contact?subject=list">Send listing request</a>'}`}
+      <p style="margin-top:22px"><button class="pill ghost sm" type="button" id="user-logout">Log out</button></p></div>`;
+    $('#user-logout').addEventListener('click', logoutAll);
+  }
+
+  /* ---------- Admin: listing publisher (site owner only) ---------- */
+  function resizeImage(file, max = 900) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader(); fr.onerror = rej;
+      fr.onload = () => { const im = new Image(); im.onerror = rej; im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.72)); }; im.src = fr.result; };
+      fr.readAsDataURL(file);
+    });
+  }
+  const nextId = () => 'P' + String(allListings().map(l => parseInt((String(l.id).match(/^P(\d+)$/) || [])[1] || 0)).reduce((a, b) => Math.max(a, b), 0) + 1).padStart(3, '0');
+  const publicCode = l => { const c = Object.assign({}, l); ['photosData', 'ownerEmail', 'ownerName', 'ownerPhone', 'ts'].forEach(k => delete c[k]); return JSON.stringify(c, null, 2) + ','; };
+  let portalPhotos = [];
+  const CHECKS = ['I confirmed the listing with the owner, agent or company', 'I checked who has the authority to sell or rent it', 'I confirmed the price and the main details', 'I reviewed the photos and they match the property'];
+  function renderPortal(t) {
+    const ps = posted();
+    $('#portal-area').innerHTML = `
+      <div class="panel" style="margin-bottom:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+        <div><span class="label">Admin</span><h3 style="font-size:2.4rem;margin-top:8px">Welcome, ${esc(t.name)}</h3></div>
+        <button class="pill ghost sm" type="button" id="portal-logout">Log out</button></div>
+      <div class="portal-grid">
+        <div>
+          <div class="panel"><h3 style="font-size:2rem;margin-bottom:10px">How a listing goes live</h3>
+            <ol class="checklist" style="list-style:none">
+              <li>Receive the listing details from the owner or company</li>
+              <li>Fill in the form. It shows a preview on this device and creates the listing code</li>
+              <li>Put the photos in <strong>assets/listings/&lt;ID&gt;/</strong> (1.jpg to 4.jpg)</li>
+              <li>Paste the code into the <strong>LIVE</strong> list in index.html and commit to GitHub. It is live for everyone within a minute</li>
+            </ol></div>
+          <div class="panel hidden" id="code-box" style="margin-top:24px"><h3 style="font-size:1.8rem">Listing code</h3><pre id="code-out" style="white-space:pre-wrap;font-size:.8rem;background:#111;padding:14px;border-radius:12px;margin:12px 0;max-height:280px;overflow:auto"></pre><button class="pill sm" type="button" id="code-copy">Copy listing code</button></div>
+          <div class="panel" style="margin-top:24px"><h3 style="font-size:1.8rem;margin-bottom:12px">Previews on this device</h3>
+            ${ps.length ? ps.map(l => `<div class="msg-item"><strong>${esc(l.title)}</strong> <span class="tag">${esc(l.id)}</span><p class="hint">${priceText(l)} · ${esc(l.area)} · ${esc(l.listed || '')}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="pill ghost sm" href="#/listing/${esc(l.id)}">View</a><button class="pill ghost sm" type="button" data-copy="${esc(l.id)}">Copy code</button><button class="pill ghost sm" type="button" data-remove="${esc(l.id)}">Remove</button></div></div>`).join('') : '<p class="muted">Nothing generated yet.</p>'}
+          </div>
+        </div>
+        <div><div class="panel"><h3 style="font-size:2rem;margin-bottom:6px">Create a listing</h3>
+            <p class="hint" style="margin:0 0 16px">Owner details are for your records and are never put in the public listing code.</p>
+            <form id="post-form" data-validate>
+              <div class="row2">
+                <div class="field"><label for="p-oname">Owner or company name</label><input id="p-oname" data-rules="required min" data-min="3"><div class="error-msg"></div></div>
+                <div class="field"><label for="p-oemail">Owner email</label><input id="p-oemail" type="email" data-rules="required email"><div class="error-msg"></div></div>
+              </div>
+              <div class="field"><label for="p-title">Listing title</label><input id="p-title" data-rules="required min" data-min="8" placeholder="e.g. 3-bedroom house in Lumley"><div class="error-msg"></div></div>
+              <div class="row2">
+                <div class="field"><label for="p-purpose">Rent or sale</label><select id="p-purpose" data-rules="required"><option value="">Select...</option><option value="rent">For rent</option><option value="sale">For sale</option></select><div class="error-msg"></div></div>
+                <div class="field"><label for="p-type">Type</label><select id="p-type" data-rules="required"><option value="">Select...</option>${TYPES.map(x => `<option>${x}</option>`).join('')}</select><div class="error-msg"></div></div>
+              </div>
+              <div class="row2">
+                <div class="field"><label for="p-area">Area</label><select id="p-area" data-rules="required"><option value="">Select...</option>${AREAS.map(x => `<option>${x}</option>`).join('')}</select><div class="error-msg"></div></div>
+                <div class="field"><label for="p-partner">Company or agent (shown publicly, optional)</label><input id="p-partner"></div>
+              </div>
+              <div class="row2">
+                <div class="field"><label for="p-price">Price</label><input id="p-price" type="number" inputmode="numeric" data-rules="required num" data-nmin="1" data-nmax="100000000000"><div class="error-msg"></div></div>
+                <div class="field"><label for="p-cur">Currency</label><select id="p-cur" data-rules="required"><option value="SLE">Leones (Le)</option><option value="USD">US dollars (US$)</option></select><div class="error-msg"></div></div>
+              </div>
+              <div class="row2">
+                <div class="field"><label for="p-beds">Bedrooms (optional)</label><input id="p-beds" type="number" inputmode="numeric" data-rules="num" data-nmin="0" data-nmax="50"></div>
+                <div class="field"><label for="p-baths">Bathrooms (optional)</label><input id="p-baths" type="number" inputmode="numeric" data-rules="num" data-nmin="0" data-nmax="50"></div>
+              </div>
+              <div class="field"><label for="p-size">Size (optional)</label><input id="p-size" placeholder="e.g. 50 x 70 ft or 2 plots"></div>
+              <div class="field"><label>Features</label><div class="chips" id="p-amen">${FEATURES.map(a => `<label><input type="checkbox" value="${esc(a)}"> ${esc(a)}</label>`).join('')}</div></div>
+              <div class="field"><label for="p-desc">Description</label><textarea id="p-desc" data-rules="required min" data-min="20"></textarea><div class="error-msg"></div></div>
+              <div class="field"><label for="p-photos">Photos for preview (1 to 4)</label><input id="p-photos" type="file" accept="image/*" multiple><div class="photo-prev" id="p-prev"></div><div class="error-msg" id="p-photo-err"></div></div>
+              <div class="field"><label class="checkbox"><input type="checkbox" id="p-ver"> Mark as Verified</label></div>
+              <div id="p-checks" class="hidden"><div class="field"><label for="p-date">Date checked</label><input id="p-date" type="date" data-rules="required futuredate" max="${new Date().toISOString().slice(0, 10)}"><div class="error-msg"></div></div>
+              ${CHECKS.map(c => `<div class="field" style="margin-bottom:8px"><label class="checkbox"><input type="checkbox" class="p-check" data-rules="verchk"> ${c}</label><div class="error-msg"></div></div>`).join('')}</div>
+              <button class="pill block" type="submit" style="margin-top:12px">Generate listing</button>
+            </form></div></div>
+      </div>`;
+    portalPhotos = [];
+    $('#portal-logout').addEventListener('click', logoutAll);
+    $('#p-ver').addEventListener('change', e => $('#p-checks').classList.toggle('hidden', !e.target.checked));
+    $$('[data-remove]').forEach(b => b.addEventListener('click', () => { if (confirm('Remove this preview from this device?')) { store.set('gcl_posted', posted().filter(l => l.id !== b.dataset.remove)); renderPortal(adminSession()); toast('Preview removed'); } }));
+    const copy = txt => (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Listing code copied'), () => prompt('Copy this listing code:', txt));
+    $$('[data-copy]').forEach(b => b.addEventListener('click', () => copy(publicCode(getListing(b.dataset.copy)))));
+    $('#code-copy').addEventListener('click', () => copy($('#code-out').textContent));
+    $('#p-photos').addEventListener('change', async e => {
+      const files = [...e.target.files].slice(0, 4); portalPhotos = [];
+      try { for (const f of files) portalPhotos.push(await resizeImage(f)); } catch (err) { $('#p-photo-err').textContent = 'Could not read one of the images.'; }
+      $('#p-prev').innerHTML = portalPhotos.map(p => `<img src="${p}" alt="Selected photo">`).join(''); $('#p-photo-err').textContent = portalPhotos.length ? '' : 'Add at least one photo.';
+    });
+    bindForm($('#post-form'), f => {
+      if (!adminSession()) { toast('You are not authorised to publish listings.'); return; }
+      if (!portalPhotos.length) { $('#p-photo-err').textContent = 'Add at least one photo.'; toast('Please add a photo'); return; }
+      const verified = $('#p-ver').checked, rent = $('#p-purpose').value === 'rent';
+      const l = { id: nextId(), title: $('#p-title').value.trim(), purpose: $('#p-purpose').value, type: $('#p-type').value, area: $('#p-area').value, price: +$('#p-price').value, currency: $('#p-cur').value, period: rent ? 'month' : '', beds: +$('#p-beds').value || 0, baths: +$('#p-baths').value || 0, size: $('#p-size').value.trim(), features: $$('#p-amen input:checked').map(i => i.value), desc: $('#p-desc').value.trim(), partner: $('#p-partner').value.trim(), verified, listed: new Date().toISOString().slice(0, 10), checked: verified ? $('#p-date').value : '', ownerName: $('#p-oname').value.trim(), ownerEmail: $('#p-oemail').value.trim().toLowerCase(), photosData: portalPhotos.slice(), ts: Date.now() };
+      const arr = posted(); arr.unshift(l);
+      if (!store.set('gcl_posted', arr)) { toast('Storage is full. Remove an old preview or use fewer photos.'); return; }
+      toast('Listing ' + l.id + ' generated'); const code = publicCode(l); renderPortal(adminSession());
+      $('#code-out').textContent = code; $('#code-box').classList.remove('hidden'); $('#code-box h3').textContent = 'Listing code for ' + l.id + ' (photos go in assets/listings/' + l.id + '/)'; $('#code-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
+  /* ================= SELF-TEST: run GPL.selfTest() in the browser console ================= */
+  function selfTest() {
+    const out = [], t = (name, fn) => { let r; try { r = fn() ? 'Pass' : 'FAIL'; } catch (e) { r = 'FAIL: ' + e.message; } out.push({ Test: name, Result: r }); };
+    const tmp = { id: 'TEST1', title: 'Self-test house', purpose: 'sale', type: 'House', area: 'Lumley', price: 50000, currency: 'USD', period: '', beds: 2, baths: 1, size: '', features: ['Water supply'], desc: 'Temporary test listing used by the self-test.', partner: '', verified: true, listed: '2026-01-01' };
+    t('SHA-256 correct', () => sha256('abc') === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    t('7 pages present', () => $$('.view').length === 7);
+    t('Display font set', () => getComputedStyle($('h1')).fontFamily.includes('Bebas'));
+    t('Email endpoint configured', () => MAIL_ENDPOINT.indexOf('formsubmit.co/ajax/') > -1 && MAIL_TO.includes('@'));
+    t('Phone validation', () => R.phone('076 123456') && R.phone('+232 76 123456') && !R.phone('123'));
+    t('Email validation', () => R.email('a@b.com') && !R.email('bad'));
+    t('Price formatting', () => priceText({ price: 1800, currency: 'SLE' }) === 'Le 1,800' && priceText({ price: 95000, currency: 'USD' }) === 'US$ 95,000');
+    LIVE.push(tmp);
+    t('Filter: buy + type returns the test listing', () => { initBrowse(new URLSearchParams('purpose=sale&type=House')); return applyFilters() >= 1 && $('#listing-grid').textContent.includes('Self-test house'); });
+    t('Filter: rent excludes the test listing', () => { initBrowse(new URLSearchParams('purpose=rent')); applyFilters(); return !$('#listing-grid').textContent.includes('Self-test house'); });
+    t('Max price filter works', () => { initBrowse(new URLSearchParams('cur=USD&max=1000')); return applyFilters() === 0 || !$('#listing-grid').textContent.includes('Self-test house'); });
+    t('Listing detail opens', () => { openDetail('TEST1'); const ok = !$('#detail-modal').classList.contains('hidden') && $('#d-title').textContent.length > 3; closeDetail(false); return ok; });
+    LIVE.pop();
+    t('Admin hash present', () => ADMIN.h.length === 64);
+    t('Contact details present', () => document.body.textContent.includes('musksmith065@gmail.com') && CONTACT.wa.length === 3);
+    initBrowse(new URLSearchParams('')); console.table(out); return out;
+  }
+
+  window.GPL = { next(el) { const i = +el.dataset.i + 1; if (i < EXTS.length) { el.dataset.i = i; el.src = el.dataset.base + '.' + EXTS[i]; } else el.remove(); }, selfTest, version: '6.0' };
+
+  /* ================= START ================= */
+  updateSavedCount(); refreshAccountLink(); route();
+})();
+
+</script>
+</body>
+</html>
